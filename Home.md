@@ -32,6 +32,13 @@ As mentioned above, approximate bayes factor (ABF) finemapping is unique in that
 
 > 3. Load your summary statistics into R, use the previously identified 'sentinel' SNPs to define the windows you expect to finemap. Put this into a list for example.
 
+```
+# load in summary statistics
+full_summarystats <- data.table::fread("sumstats.tsv")
+# load in a table of sentinel SNPs (from step 2.)
+topsnps <- data.table::fread("sentinel_snps.tsv")
+```
+
 > 4. There are many ways to conduct the actual finemapping step, including manual calculations, however the coloc R package has a helpful function that will perform this step for you `finemap.abf()`
 
 > 5. Merge the results into a data frame, group by the reigon ID, calculate cumulative sums or posterior probabilities, filter to 95% credible sets
