@@ -20,7 +20,7 @@ Q. how widely do I base a finemapping window?
 * Typically, GWAS significant (or suggestive) lead SNPs are taken and a window of 1MBp created. Some studies consider a region of 1MBp either side (2MBp in total), you should try to choose a window you believe will encapsulate variants in LD with the lead. 
 
 Q. some tools allow me to select the number of causal snps, what do I choose?
-* This is a choice that should probably reflect the complexity of the region you want to finemap, leaving this as the default (usually n=5) or setting to n=1 should make no appreciable difference to your SCAVENGE results. Setting n=1 is the 'single-variant assumption'. 
+* This is a choice that should probably reflect the complexity of the region you want to finemap, leaving this as the default (usually n=5) or setting to n=1 (i.e. the 'single-variant assumption') should make no appreciable difference to your SCAVENGE results. 
 
 ## Example 1. ABF finemapping. 
 
