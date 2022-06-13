@@ -35,7 +35,7 @@ As mentioned above, approximate bayes factor (ABF) finemapping is unique in that
 ```
 # load in summary statistics
 full_summarystats <- data.table::fread("sumstats.tsv")
-# columns may include: CHR, BP, NEA, EA, EA_FRQ, BETA, SE, N
+# columns may include: SNP, CHR, BP, NEA, EA, EA_FRQ, BETA, SE, P, N
 # to clarify: BP is genomic position coordinates, NEA is the non-tested allele (ie. typically the genome reference), EA is the tested allele, EA_FRQ is the frequency of the EA
 # load in a table of sentinel SNPs (from step 2.)
 topsnp <- data.table::fread("sentinel_snps.tsv")
