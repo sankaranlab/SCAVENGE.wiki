@@ -2,7 +2,7 @@
 This web resource and vignette compiliation shows how to reproduce results of SCAVENGE analysis with monocyte count on a 10X PBMC dataset [[Vignette-pdf]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.pdf), [[Vignette-R markdown code]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.Rmd).
 
 # Finemapping - a brief note on approaches
-SCAVENGE accepts finemapped data as input. Typically finemapping is performed on reigons of significant association identified in a GWAS study. This page serves as a very brief reference and helping hand on the complicated topic of finemapping, it will:
+SCAVENGE accepts finemapped data as input. Typically finemapping is performed on regions of significant association identified in a GWAS study. This page serves as a very brief reference and helping hand on the complicated topic of finemapping, it will:
 * provide links to common finemapping methods which include documentation on their own use, 
 * brings attention to some areas that users may want to pay close attention to or have questions on, 
 * and provides a basic example approach in R of approximate bayes factor (ABF) finemapping
@@ -28,7 +28,7 @@ As mentioned above, approximate bayes factor (ABF) finemapping is unique in that
 
 > 1. Filter summary statistics to reasonable thresholds on MAF / imputation INFO scores e.t.c.
 
-> 2. If possible, run GCTA COJO `--cojo-slct` which requires an approximate LD reference panel, and which will identify a set of variants which are conditionally independent lead variants - you might choose to set a threshold of <5e-8 (genome wide significant) or <1e-6 (genome wide suggestive) in `--cojo-p`. Documentation for [[GCTA-COJO]](https://yanglab.westlake.edu.cn/software/gcta/#COJO) is available. Lead/Sentinel variants will be found in the output `.jma` files. If not possible, consider identifying your lead variants (which will dictate where the finemapping windows will lie) by another method, such as lowest p-value in a given reigon.
+> 2. If possible, run GCTA COJO `--cojo-slct` which requires an approximate LD reference panel, and which will identify a set of variants which are conditionally independent lead variants - you might choose to set a threshold of <5e-8 (genome wide significant) or <1e-6 (genome wide suggestive) in `--cojo-p`. Documentation for [[GCTA-COJO]](https://yanglab.westlake.edu.cn/software/gcta/#COJO) is available. Lead/Sentinel variants will be found in the output `.jma` files. If not possible, consider identifying your lead variants (which will dictate where the finemapping windows will lie) by another method, such as lowest p-value in a given region.
 
 > 3. Load your summary statistics into R, use the previously identified 'sentinel' SNPs to define the windows you expect to finemap.
 
