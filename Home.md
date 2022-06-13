@@ -1,4 +1,39 @@
 # SCAVENGE Tutorial
 This web resource and vignette compiliation shows how to reproduce results of SCAVENGE analysis with monocyte count on a 10X PBMC dataset [[Vignette-pdf]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.pdf), [[Vignette-R markdown code]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.Rmd).
 
-# Finemapping Notes and Advice
+# Finemapping - a brief note on approaches
+SCAVENGE accepts finemapped data as input. Typically finemapping is performed on reigons of significant association identified in a GWAS study. This page serves as a very brief reference and helping hand on the complicated topic of finemapping, it will:
+* provide links to common finemapping methods which include documentation on their own use, 
+* brings attention to some areas that users may want to pay close attention to or have questions on, 
+* and provides a basic example approach in R of approximate bayes factor (ABF) finemapping
+
+Finally it is worth mentioning again, this is a complicated topic and there are many excellent review articles on the area. [[LINK]]
+
+## Points to consider when finemapping
+Q. which finemapping tool do I use? 
+* There are many available tools, with many available backends and statistical frameworks. Anecdotally, the most commonly used are [[FINEMAP]](http://www.christianbenner.com), [[susieR]](https://stephenslab.github.io/susieR/index.html) and the ABF approach we describe below but there are others (links below). [[PolyFun]](https://github.com/omerwe/polyfun) and PAINTOR leverage additional annotation data to inform priors. MsCAVIAR is an example that takes input from multiple studies. Approximate bayes factor (ABF) finemapping is unique in that it makes inferences of variant casual probability without LD reference information. You might consider running multiple approaches for an 'ensemble' approach to your 95% credible set.
+
+Q. how do I choose the areas to finemap?
+* Some studies take the variant with the lowest p-value within a visible manhattan peak and consider a window around that variant. We recommend using GCTA-COJO (https://yanglab.westlake.edu.cn/software/gcta/#COJO) to identify conditionally independent loci, and use those identified SNPs as so-called 'sentinel' variants which the finemapping window is formed around. This method requires a reference panel with which to draw LD information from, this should as closely as possible match the population represented in the GWAS results.
+
+Q. how widely do I finemap?
+* Typically, GWAS significant (or suggestive) lead SNPs are taken and a window of 1MBp created. Some studies consider a region of 1MBp either side (2MBp in total), you should try to choose a window you believe will encapsulate variants in LD with the lead. 
+
+Q. some tools allow me to select the number of causal snps, what do I choose?
+* This is a choice that should probably reflect the complexity of the region you want to finemap, leaving this as the default (usually n=5) or setting to n=1 should make no appreciable difference to your SCAVENGE results. Setting n=1 is the 'single-variant assumption'. 
+
+## Example 1. ABF finemapping. 
+
+- As mentioned above, approximate bayes factor (ABF) finemapping is unique in that it makes inferences of variant casual probability without LD reference information. This is beneficial in situations where an LD reference panel is not available or where the GWAS summary statistics in question are from a large meta-analysis of heterogenous populations that cannot be split up to allow an LD reference panel to correctly match. Not using LD reference information is a disadvantage also, since causal probability inferences may not be as accurate. It is also more complicated to run in a complex association area, for example where you have more than one conditionally independent identified variant in the same window (this is explained further below). We present an overview of this approach here, since it is a flexible approach. 
+
+1. Filter summary statsitics to reasonable thresholds on MAF / imputation INFO scores e.t.c.
+
+2. If possible, run GCTA COJO `--cojo-slct` which requires an approximate LD reference panel, and which will identify a set of variants which are conditionally independent lead variants - you might choose to set a threshold of <5e-8 (genome wide significant) or <1e-6 (genome wide suggestive) in `--cojo-p`. Documentation for GCTA-COJO is available. Lead/Sentinel variants will be found in the output `.jma` files. If not possible, identify your lead variants (which will dictate where the finemapping windows will lie) by another method, such as lowest p-value in a given area.  
+
+3. Load your summary statistics into R, use the previously identified 'sentinel' SNPs to define the windows you expect to finemap. Put this into a list for example.
+
+4. There are many ways to conduct the actual finemapping step, including manual calculations, however the coloc R package has a helpful function that will perform this step for you `finemap.abf()`
+
+5. Merge the results into a data frame, group by the reigon ID, calculate cumulative sums or posterior probabilities, filter to 95% credible sets
+
+N.B. if you identify 2 or more conditionally independent variants from GCTA-COJO within each other's finemapping windows, you should condition upon the other variant(s) to retrieve a set of conditioned summary statistics for that region. This situation is a little out of the scope of this basic article aimed at being a helping hand in finemapping, this can be performed using the GCTA-COJO software with the `--cojo-cond` flag indicating the other sentinel variants that are within the window of interest, and by reading in the `.cma` results as summary statsitics for that sentinel's region instead of the raw summary statistics used for other regions. That being said, if you have a region with 3,4,5 e.t.c. conditionally identified variants in the same window - you should ideally seek an alternative approach that uses LD information (FINEMAP/susieR e.t.c.) since it begins to get complicated with the ABF method. 
