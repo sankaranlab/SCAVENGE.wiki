@@ -16,7 +16,7 @@ Q. which finemapping tool do I use?
 Q. how do I choose the areas to finemap?
 * Some studies take the variant with the lowest p-value within a visible manhattan peak and consider a window around that variant. We recommend using [[GCTA-COJO]](https://yanglab.westlake.edu.cn/software/gcta/#COJO) to identify conditionally independent loci, and use those identified SNPs as so-called 'sentinel' variants which the finemapping window is formed around. This method requires a reference panel with which to draw LD information from, this should as closely as possible match the population represented in the GWAS results.
 
-Q. how widely do I finemap?
+Q. how widely do I base a finemapping window?
 * Typically, GWAS significant (or suggestive) lead SNPs are taken and a window of 1MBp created. Some studies consider a region of 1MBp either side (2MBp in total), you should try to choose a window you believe will encapsulate variants in LD with the lead. 
 
 Q. some tools allow me to select the number of causal snps, what do I choose?
