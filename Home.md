@@ -60,7 +60,8 @@ for (i in 1:nrow(topsnp)) {
   print(paste0("working on: ", window_name))
   
   windowss <- full_summarystats %>% 
-    drop_na(P) %>%
+    distinct(SNP, .keep_all=TRUE) %>%
+    drop_na() %>%
     filter( CHR==leadsnp_chr & (between(BP, pos_min, pos_max)) ) %>%
     mutate(MAF = ifelse(EA_FRQ>0.5, 1-EA_FRQ, EA_FRQ)) %>%
     filter(MAF>0.01)
