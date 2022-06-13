@@ -35,12 +35,66 @@ As mentioned above, approximate bayes factor (ABF) finemapping is unique in that
 ```
 # load in summary statistics
 full_summarystats <- data.table::fread("sumstats.tsv")
+# columns may incldue: CHR, BP, NEA, EA, EA_FRQ, BETA, SE, N
+# to clarify: BP is genomic position coordinates, NEA is the non-tested allele (ie. typically the genome reference), EA is the tested allele, EA_FRQ is the frequency of the EA
 # load in a table of sentinel SNPs (from step 2.)
-topsnps <- data.table::fread("sentinel_snps.tsv")
+topsnp <- data.table::fread("sentinel_snps.tsv")
+# columns may include: GENE, SNP, CHR, POS
 ```
 
 > 4. There are many ways to conduct the actual finemapping step, including manual calculations, however the coloc R package has a helpful function that will perform this step for you `finemap.abf()`
+```
+# make a list object to collect the results
+result <- list()
+# use a for loop to iterate through the sentinel variants
+for (i in 1:nrow(topsnp)) {
+  # set your window size here this is a 1MBp total window
+  window_size <- (1e6 / 2)
+  window_name <- topsnp[i,]$GENE
+  leadsnp_name <- topsnp[i,]$SNP
+  leadsnp_pos <- topsnp[i,]$POS
+  leadsnp_chr <- topsnp[i,]$CHR
+  pos_min <- leadsnp_pos - window_size
+  pos_max <- leadsnp_pos + window_size
 
+  print(paste0("working on: ", window_name))
+  
+  windowss <- full_summarystats %>% 
+    drop_na(P) %>%
+    filter( CHR==leadsnp_chr & (between(BP, pos_min, pos_max)) ) %>%
+    mutate(MAF = ifelse(EA_FRQ>0.5, 1-EA_FRQ, EA_FRQ)) %>%
+    filter(MAF>0.01)
+
+  coloc_ds_input = list(
+    # this will change depending on whether your statistics are based on a quantitative GWAS trait or binary trait (see the above link to coloc package for details)
+    type="quant",
+    pvalues=windowss$P,
+    N=windowss$N,
+    MAF=windowss$MAF,
+    beta=windowss$BETA,
+    varbeta=(windowss$SE^2),
+    #s=NULL,
+    #sdy=NULL,
+    snp=windowss$SNP
+  )
+  
+  priornum = 1e-04
+
+  result[[paste0(window_name)]] <- coloc::finemap.abf(coloc_ds_input, p1 = priornum) %>% 
+                                    dplyr::filter(as.character(prior) == as.character(priornum)) %>%
+                                    arrange(-SNP.PP) %>% # arrange in descending order
+                                    mutate(SNP.PP.cumsum = cumsum(SNP.PP)) %>% # calculate cumsum
+                                    mutate(incl95cs = ifelse( round(SNP.PP.cumsum, 2) <= 0.95, TRUE, FALSE )) %>% # label whether in the 95%CS or not
+                                    mutate(LDsentinel = ifelse (snp == leadsnp_name, TRUE, FALSE)) # label which is the lead snp
+print("done")
+}
+
+# save results
+saveRDS(result, "ABF-rawresults.rds")
+# or merge and then save as a table
+result.df <- data.table::rbindlist(result)
+
+```
 > 5. Merge the results into a data frame, group by the reigon ID, calculate cumulative sums or posterior probabilities, filter to 95% credible sets
 
 N.B. with this ABF approach, if you identify 2 or more conditionally independent variants from GCTA-COJO within each other's finemapping windows, you might consider conditioning upon the other variant(s) to retrieve a set of conditioned summary statistics for that region. This situation is a little out of the scope of this basic article aimed at being a helping hand in finemapping, but this can be performed using the GCTA-COJO software with the `--cojo-cond` flag indicating the other sentinel variants that are within the window of interest, and by reading in the `.cma` results as summary statsitics for that sentinel's region instead of the raw summary statistics used for other regions. It is also worth mentioning, that if you have a region with >=3 conditionally identified variants in the same window - you might consider seeking an alternative approach that uses LD information (FINEMAP/susieR e.t.c.) since it begins to get complicated with the ABF method. 
