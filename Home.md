@@ -42,7 +42,7 @@ topsnp <- data.table::fread("sentinel_snps.tsv")
 # columns may include: GENE, SNP, CHR, POS
 ```
 
-> 4. There are many ways to conduct the actual finemapping step, including manual calculations, however the coloc R package has a helpful function that will perform this step for you `finemap.abf()`
+> 4. There are many ways to conduct the actual finemapping step, including manual calculations, however the [[coloc]](https://chr1swallace.github.io/coloc/reference/finemap.abf.html) R package has a helpful function that will perform this step for you `finemap.abf()`
 ```
 # make a list object to collect the results
 result <- list()
