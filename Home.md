@@ -2,7 +2,7 @@
 This web resource and vignette compiliation shows how to reproduce results of SCAVENGE analysis with monocyte count on a 10X PBMC dataset [[Vignette-pdf]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.pdf), [[Vignette-R markdown code]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.Rmd).
 
 # Finemapping - a brief note on approaches
-SCAVENGE accepts finemapped data as input. Typically finemapping is performed on regions of significant association identified in a GWAS study. This page serves as a very brief reference and helping hand on the complicated topic of finemapping, it will:
+SCAVENGE accepts finemapped data as input. Typically finemapping is performed on regions of significant association identified in a GWAS. This page serves as a very brief reference and helping hand on the complicated topic of finemapping, it will:
 * provide links to common finemapping methods which include documentation on their own use, 
 * brings attention to some areas that users may want to pay close attention to or have questions on, 
 * and provides a basic example approach in R of approximate bayes factor (ABF) finemapping
