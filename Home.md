@@ -7,7 +7,7 @@ SCAVENGE accepts finemapped data as input. Typically finemapping is performed on
 * brings attention to some areas that users may want to pay close attention to or have questions on, 
 * and provides a basic example approach in R of approximate bayes factor (ABF) finemapping
 
-Finally it is worth mentioning again, this is a complicated topic and there are many excellent review articles on the area. [[LINK]]
+Finally it is worth mentioning again, this is a complicated topic and there are many excellent articles on the area [[LINK]](https://www.youtube.com/watch?v=S6vfOr336b0)
 
 ## Points to consider when finemapping
 Q. which finemapping tool do I use? 
