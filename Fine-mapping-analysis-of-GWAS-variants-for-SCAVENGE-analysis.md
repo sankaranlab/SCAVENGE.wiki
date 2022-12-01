@@ -1,5 +1,3 @@
-# SCAVENGE Tutorial
-This web resource and vignette compiliation shows how to reproduce results of SCAVENGE analysis with monocyte count on a 10X PBMC dataset [[Vignette-pdf]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.pdf), [[Vignette-R markdown code]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.Rmd).
 
 # Finemapping - a brief note on approaches
 SCAVENGE accepts finemapped data as input. Typically finemapping is performed on regions of significant association identified in a GWAS. This page serves as a very brief reference and helping hand on the complicated topic of finemapping, it will:
@@ -100,3 +98,7 @@ result.df <- data.table::rbindlist(result)
 
 
 N.B. with this ABF approach, if you identify 2 or more conditionally independent variants from GCTA-COJO within each other's finemapping windows, you might consider conditioning upon the other variant(s) to retrieve a set of conditioned summary statistics for that region. This situation is a little out of the scope of this basic article aimed at being a helping hand in finemapping, but this can be performed using the GCTA-COJO software with the `--cojo-cond` flag indicating the other sentinel variants that are within the window of interest, and by reading in the `.cma` results as summary statistics for that sentinel's region instead of the raw summary statistics used for other regions. It is also worth mentioning, that if you have a region with >=3 conditionally identified variants in the same window - you might consider seeking an alternative approach that uses LD information (FINEMAP/susieR e.t.c.) since it begins to get complicated with the ABF method. 
+
+
+# SCAVENGE Tutorial
+This web resource and vignette compiliation shows how to reproduce results of SCAVENGE analysis with monocyte count on a 10X PBMC dataset [[Vignette-pdf]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.pdf), [[Vignette-R markdown code]](https://github.com/sankaranlab/SCAVENGE/blob/main/doc/SCAVENGE-vignette.Rmd).
