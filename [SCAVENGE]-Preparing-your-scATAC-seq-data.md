@@ -7,7 +7,7 @@ proj <- loadArchRProject(path = "./pbmc5k") # load your project
 
 # ---- lsimat50
 # embeding coordinates
-umapdf=proj@embeddings@listData[["UMAP"]]@listData[["df"] # if you performed batch effect correction, this might be a little different
+umapdf=proj@embeddings@listData[["UMAP"]]@listData[["df"]] # if you performed batch effect correction, this might be a little different
 # reduced dimension matrix; cell x LSI (30)
 lsimat50=proj@reducedDims@listData[["IterativeLSI"]]@listData[["matSVD"]] # if you performed batch effect correction, this might be a little different
 # make sure that all the cells are in the same order
