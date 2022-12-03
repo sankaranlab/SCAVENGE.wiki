@@ -1,1 +1,1 @@
-See the sections on the right-hand side!
+For details, please explore the sections on the right-hand side!
